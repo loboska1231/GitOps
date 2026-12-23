@@ -6,11 +6,11 @@ spec:
     replicas: 3
     selector:
         matchLabels:
-        app: demo-app
+            app: demo-app
     template:
         metadata:
-        labels:
-            app: demo-app
+            labels:
+                app: demo-app
     spec:
         containers:
           - name: demo-app
