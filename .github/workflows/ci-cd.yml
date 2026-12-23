@@ -34,7 +34,12 @@ jobs:
           
      - name: Build Maven Package (Skip tests as they already passed)
        run: mvn package -DskipTests
-          
+     - name: Debug Maven configuration
+       run: |
+         pwd
+         ls -la
+         grep -A 3 sonar-maven-plugin pom.xml
+         mvn -version     
      - name: SonarQube Scan and Quality Gate
        env:
          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
