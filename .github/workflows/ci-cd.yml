@@ -34,12 +34,12 @@ jobs:
           
      - name: Build Maven Package (Skip tests as they already passed)
        run: mvn package -DskipTests
-     - name: Debug Maven configuration
+     - name: Debug Git branch
        run: |
-         pwd
-         ls -la
-         grep -A 3 sonar-maven-plugin pom.xml
-         mvn -version     
+         echo "GitHub ref: $GITHUB_REF"
+         echo "GitHub branch: $GITHUB_REF_NAME"
+         echo "Default branch: ${{ github.event.repository.default_branch }}"
+         git branch --show-current     
      - name: SonarQube Scan and Quality Gate
        env:
          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
