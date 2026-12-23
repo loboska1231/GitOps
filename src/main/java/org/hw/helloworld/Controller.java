@@ -8,6 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class Controller {
     @GetMapping("/hello")
     public ResponseEntity<String> hello(){
-        return ResponseEntity.ok("Hello world!");
+        return ResponseEntity.ok("Hello pups!");
     }
 }
