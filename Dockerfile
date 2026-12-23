@@ -1,5 +1,5 @@
 # збирання проєкту
-FROM maven:3.9.6-eclipse-temurin-17 AS builder
+FROM maven:3.9.15-eclipse-temurin-21 AS builder
 WORKDIR /app
 
 # копіюємо спочатку pom.xml
@@ -13,7 +13,7 @@ RUN mvn clean package -DskipTests
 # Виконання (Runtime stage)
 # Використовуємо мінімалістичний JRE (на базі Alpine Linux), а не JDK.
 # Нам більше не потрібен Maven чи компілятор, лише середовище для виконання.
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 # БЕЗПЕКА: Створюємо непривілейованого користувача та групу.
 # У Kubernetes (і GitOps зокрема) дуже поганою практикою є запуск контейнерів від root.
