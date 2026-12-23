@@ -33,46 +33,13 @@ jobs:
        run: mvn clean test
           
      - name: Build Maven Package (Skip tests as they already passed)
-       run: mvn package -DskipTests
-     - name: Debug Git branch
-       run: |
-         echo "GitHub ref: $GITHUB_REF"
-         echo "GitHub branch: $GITHUB_REF_NAME"
-         echo "Default branch: ${{ github.event.repository.default_branch }}"
-         git branch --show-current     
-     - name: Debug SonarQube API
-       if: always()
-       env:
-         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-       run: |
-         echo "Project Quality Gate status:"
-         curl -sS \
-          -w "\nHTTP status: %{http_code}\n" \
-          -H "Authorization: Bearer $SONAR_TOKEN" \
-          "https://sonarcloud.io/api/qualitygates/project_status?projectKey=loboska1231_GitOps"
+       run: mvn package -DskipTests 
+     
      - name: SonarQube Scan and Quality Gate
        env:
          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-       run:  mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=loboska1231_Git_Ops -Dsonar.organization=loboska1231 -Dsonar.host.url=https://sonarcloud.io -Dsonar.qualitygate.wait=true
-     - name: Debug SonarQube analysis task
-       if: always()
-       env:
-         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-       run: |
-         REPORT="target/sonar/report-task.txt"
-
-         if [ -f "$REPORT" ]; then
-           cat "$REPORT"
-
-           TASK_ID=$(sed -n 's/^ceTaskId=//p' "$REPORT")
-
-           curl -sS \
-             -H "Authorization: Bearer $SONAR_TOKEN" \
-             "https://sonarcloud.io/api/ce/task?id=$TASK_ID" \
-             | jq .
-         else
-           echo "SonarQube report-task.txt not found"
-         fi
+       run:  mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=loboska1231_GitOps -Dsonar.organization=loboska1231 -Dsonar.host.url=https://sonarcloud.io -Dsonar.qualitygate.wait=true
+     
      - name: Log in to GitHub Container Registry
        uses: docker/login-action@v3
        with:
