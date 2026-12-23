@@ -16,17 +16,14 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 # БЕЗПЕКА: Створюємо непривілейованого користувача та групу.
-# У Kubernetes (і GitOps зокрема) дуже поганою практикою є запуск
-контейнерів від root.
+# У Kubernetes (і GitOps зокрема) дуже поганою практикою є запуск контейнерів від root.
 RUN addgroup -S springgroup && adduser -S springuser -G springgroup
 USER springuser:springgroup
 
 # Копіюємо готовий .jar файл з Етапу 1 (builder)
-# Зверніть увагу: ми копіюємо лише ОДИН файл,
-залишаючи весь сміттєвий кеш Maven позаду.
+# Зверніть увагу: ми копіюємо лише ОДИН файл, залишаючи весь сміттєвий кеш Maven позаду.
 COPY --from=builder /app/target/*.jar app.jar
-# Вказуємо, який порт слухає наш застосунок
-(документаційний характер)
+# Вказуємо, який порт слухає наш застосунок (документаційний характер)
 EXPOSE 8080
 # Точка входу — команда запуску Spring Boot застосунку
 ENTRYPOINT ["java", "-jar", "app.jar"]
